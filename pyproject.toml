@@ -1,0 +1,69 @@
+[project]
+name = "burnd"
+version = "1.0.0"
+description = "SDK + CLI prototype for disposable identity workflows in AI agent testing"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "typer>=0.12.0",
+    "faker>=24.0.0",
+    "httpx[http2]>=0.27.0",
+    "playwright>=1.43.0",
+    "playwright-stealth>=1.0.6",
+    "python-slugify>=8.0.4",
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.2.1",
+    "structlog>=24.1.0",
+    "cryptography>=42.0.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.4.0",
+    "mypy>=1.10.0",
+]
+langchain = [
+    "langchain-core>=0.2.0",
+]
+crewai = [
+    "crewai>=0.70.0",
+]
+autogen = [
+    "autogen-agentchat>=0.4.0",
+]
+all-frameworks = [
+    "langchain-core>=0.2.0",
+    "crewai>=0.70.0",
+    "autogen-agentchat>=0.4.0",
+]
+
+[project.scripts]
+burnd = "burner.cli:app"
+burner = "burner.cli:app"
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["burner*"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"
+
+[tool.mypy]
+python_version = "3.10"
+strict = true
+warn_unused_ignores = true
+disallow_untyped_defs = true
